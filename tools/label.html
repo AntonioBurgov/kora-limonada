@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../css/fonts.css"><body style="margin:0;width:2600px;height:1260px;overflow:hidden"><svg id="s" width="2600" height="1260" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Етикет 2600x1260, обвива целия кен. Лента кора се вие около него, та като се върти кенът, тя „се обелва".
+function draw({n,sub,base,ink,peel,pith}){
+ let o=`<rect width="2600" height="1260" fill="${base}"/>`;
+ const band=(y0,w,c,t0=0,t1=1)=>{let u='',l='';for(let x=0;x<=2600;x+=20){const t=x/2600;if(t<t0||t>t1)continue;const y=y0-190*t+26*Math.sin(t*Math.PI*4),k=Math.min(1,t0?(t-t0)*9:1,t1<1?(t1-t)*9:1),h=w*(.86+.14*Math.sin(t*Math.PI*2))*Math.sqrt(Math.max(0,k));u+=`${u?'L':'M'}${x} ${y-h/2}`;l=`L${x} ${y+h/2}`+l}return`<path d="${u}${l}Z" fill="${c}"/>`};
+ for(const [y,a,b] of[[1390,0,1],[1200,0,1],[1010,0,.86],[190,.1,1],[0,0,1]])o+=band(y,142,pith,a,b)+band(y-8,114,peel,a?a+.006:0,b<1?b-.006:1);
+ for(const x of[1300])o+=`<text x="${x}" y="600" text-anchor="middle" font-family="Sey" font-size="196" fill="${ink}">Кора</text><text x="${x}" y="715" text-anchor="middle" font-family="One" font-weight="800" font-size="88" fill="${ink}">${n}</text><text x="${x}" y="782" text-anchor="middle" font-family="One" font-weight="600" font-size="46" fill="${ink}">${sub}</text>`;
+ for(const x of[0,2600])o+=`<g text-anchor="middle" font-family="One" fill="${ink}"><text x="${x}" y="470" font-family="Sey" font-size="84">С все</text><text x="${x}" y="585" font-family="Sey" font-size="84">кората</text><g font-weight="600" font-size="42"><text x="${x}" y="680">Вода, сок, захар</text><text x="${x}" y="735">и настъргана кора.</text><text x="${x}" y="800">330 мл</text></g></g>`;
+ document.getElementById('s').innerHTML=o}
+</script>

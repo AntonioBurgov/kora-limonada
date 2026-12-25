@@ -1,0 +1,17 @@
+{
+ "name": "kora-limonada",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "node build.mjs",
+  "serve": "node tools/serve.mjs",
+  "test": "node tests/check.mjs"
+ },
+ "devDependencies": {
+  "puppeteer-core": "^24.43.1"
+ },
+ "dependencies": {
+  "@fontsource/oi": "*",
+  "@fontsource-variable/onest": "*"
+ }
+}
