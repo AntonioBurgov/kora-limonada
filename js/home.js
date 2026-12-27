@@ -1,3 +1,4 @@
+import {steps} from './steps.js';
 import {$,$$,calm} from './shop.js';import './page.js';import {FL,BOX} from './data.js';import {turner,drag} from './turn.js';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),N=FL.length,main=$('main'),hero=$('.hero');
 // завесата: новият цвят влиза отдясно (или отляво), двата кена се въртят с еднакъв ъгъл, затова шевът не личи
@@ -22,10 +23,12 @@ const load=()=>{if(loaded)return;loaded=true;for(let i=0;i<PN;i++){const m=P[i]=
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'1200px'}).observe(peel);
 // кеновете на рафта се извъртат, докато минават през екрана
 const sh=$$('.shelf .turn').map((c,i)=>({c,i,t:turner(c,c.dataset.f,false)}));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){sh.forEach(s=>s.t.all());o.disconnect()}},{rootMargin:'700px'}).observe($('.shelf'));
-let q=false;function scroll(){q=false;const r=peel.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));if(loaded)draw(calm?PN-1:Math.round(p*(PN-1)));li.forEach((e,i)=>e.classList.toggle('on',calm||p>=[.04,.36,.68][i]));
+let q=false;function scroll(){q=false;const r=peel.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));if(loaded)draw(calm?PN-1:Math.round(p*(PN-1)));li.forEach((e,i)=>e.classList.toggle('on',calm||p>=[.16,.5,.84][i]));
   if(!calm)sh.forEach(s=>{const b=s.c.getBoundingClientRect(),k=clamp((innerHeight-b.top)/(innerHeight*.62+b.height*.4));s.t.set((1-k)*(.55+s.i*.12))})}
 addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(scroll)}},{passive:true});addEventListener('resize',scroll);scroll();
 // шестицата
 const six=FL.flatMap((_,i)=>Array(BOX/N).fill(i)),row=$$('.row button').map((b,i)=>({b,t:turner($('canvas',b),FL[six[i]].id,false),z:0}));
 function sum(){row.forEach((r,i)=>r.b.setAttribute('aria-label',`Кен ${i+1}: ${FL[six[i]].n}. Смени вкуса`));const m=FL.map((_,i)=>six.filter(x=>x===i).length);$('[data-mix]').dataset.add='mix-'+m.join('.');$('.six [role=status]').textContent=m.map((q,i)=>q?`${q} × ${FL[i].n}`:'').filter(Boolean).join(', ')}
 row.forEach((r,i)=>r.b.addEventListener('click',()=>{six[i]=(six[i]+1)%N;sum();const to=FL[six[i]].id;if(calm)return r.t.use(to);const t0=performance.now(),me=++r.z;r.t.all();let sw=false;const f=n=>{if(me!==r.z)return;const k=clamp((n-t0)/700),e=ease(k);if(e>.5&&!sw){sw=true;r.t.use(to);r.t.all()}r.t.set(e);if(k<1)requestAnimationFrame(f);else if(!sw)r.t.use(to)};requestAnimationFrame(f)}));sum();
+// един скрол, цялата анимация
+steps(peel,{stops:[0,1/3,2/3,1],ms:1300});
